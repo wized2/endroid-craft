@@ -30,7 +30,7 @@ const cloudTex=(()=>{
  const t=new THREE.CanvasTexture(cv);t.magFilter=t.minFilter=THREE.NearestFilter;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=false;return t;
 })();
 const cloudGeo=new THREE.PlaneGeometry(CSZ,CSZ);cloudGeo.rotateX(-Math.PI/2);
-const cloudMat=new THREE.MeshBasicMaterial({map:cloudTex,transparent:true,depthWrite:false,opacity:.85});
+const cloudMat=new THREE.MeshBasicMaterial({map:cloudTex,transparent:true,depthWrite:false,opacity:.85,fog:false});
 const clouds=new THREE.Mesh(cloudGeo,cloudMat);scene.add(clouds);
 const handMats=[];
 function setSky(){
@@ -40,8 +40,8 @@ function setSky(){
  moon.position.set(P.x-Math.sin(ang)*120,P.y-Math.cos(ang)*120,P.z-20);moon.lookAt(P.x,P.y,P.z);
  stars.position.set(P.x,P.y,P.z);starMat.opacity=Math.max(0,(.35-k)*2.5);
  clouds.position.set(P.x,62,P.z);cloudTex.offset.set(P.x/CSZ+clock*.0016,-P.z/CSZ);
- if(camInWater){scene.background=waterFogC;scene.fog.color.copy(waterFogC);scene.fog.near=1;scene.fog.far=18;L=.55}
- else{sky.lerpColors(nightC,dayC,k);if(weather.rain>.01)sky.multiplyScalar(1-.35*weather.rain);scene.background=sky;scene.fog.color.copy(sky);scene.fog.near=R*CS*.5;scene.fog.far=R*CS*.92;L=(.28+.72*k)*(1-.2*weather.rain)}
+ if(camInWater){scene.background=waterFogC;scene.fog.color.copy(waterFogC);scene.fog.near=1;scene.fog.far=18;L=.55;stars.visible=false;sun.visible=false;moon.visible=false}
+ else{stars.visible=true;sun.visible=true;moon.visible=true;sky.lerpColors(nightC,dayC,k);if(weather.rain>.01)sky.multiplyScalar(1-.35*weather.rain);scene.background=sky;scene.fog.color.copy(sky);scene.fog.near=R*CS*.5;scene.fog.far=R*CS*.92;L=(.28+.72*k)*(1-.2*weather.rain)}
  matO.color.setScalar(L);matW.color.setScalar(L);matG.color.setScalar(L);cloudMat.color.setScalar(.35+.65*k);
  for(const m of handMats)m.color.setScalar(Math.max(.5,L));
 }

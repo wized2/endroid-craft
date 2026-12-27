@@ -43,17 +43,32 @@ const craftEl=$('#craft'),recsEl=$('#recs');
 let craftOpen=false;
 const owns=r=>(r.once&&tools[r.once])||(r.tier&&tools[r.tier.k]>=r.tier.l);
 const canCraft=r=>Object.entries(r.cost).every(([id,n])=>inv[id]>=n)&&!owns(r);
-const BAG=[[12,'Coal','box'],[13,'Gold','gem'],[37,'Emerald','emerald'],[26,'Wool','wool'],[27,'Leather','leather'],[33,'Seeds','seeds'],[34,'Bread','bread'],[18,'Raw Pork','porkchop'],[19,'Cooked Pork','porkchop'],[20,'Raw Beef','steak'],[21,'Steak','steak'],[22,'Raw Mutton','mutton'],[23,'Mutton','mutton'],[24,'Apple','apple'],[28,'Golden Apple','golden-apple'],[25,'Rotten Flesh','drumstick'],[42,'Sticks','stick'],[41,'Torch','torch'],[39,'Furnace','furnace'],[40,'Chest','chest'],[43,'Shears','shears'],[44,'Iron Ore','gem'],[46,'Iron Ingot','gem'],[47,'Diamond','gem'],[52,'Gunpowder','box'],[48,'TNT','box'],[49,'Gravel','box'],[51,'Sapling','apple'],[53,'Raw Chicken','drumstick'],[54,'Cooked Chicken','drumstick'],[55,'Flint & Steel','torch'],[56,'Bone','box'],[57,'Ladder','box']];
+const BAG=[[12,'Coal','box'],[13,'Gold','gem'],[37,'Emerald','emerald'],[26,'Wool','wool'],[27,'Leather','leather'],[33,'Seeds','seeds'],[34,'Bread','bread'],[35,'Carrot','apple'],[36,'Potato','apple'],[18,'Raw Pork','porkchop'],[19,'Cooked Pork','porkchop'],[20,'Raw Beef','steak'],[21,'Steak','steak'],[22,'Raw Mutton','mutton'],[23,'Mutton','mutton'],[24,'Apple','apple'],[28,'Golden Apple','golden-apple'],[25,'Rotten Flesh','drumstick'],[42,'Sticks','stick'],[41,'Torch','torch'],[39,'Furnace','furnace'],[40,'Chest','chest'],[43,'Shears','shears'],[44,'Iron Ore','gem'],[46,'Iron Ingot','gem'],[47,'Diamond','gem'],[52,'Gunpowder','box'],[48,'TNT','box'],[49,'Gravel','box'],[51,'Sapling','apple'],[53,'Raw Chicken','drumstick'],[54,'Cooked Chicken','drumstick'],[55,'Flint & Steel','torch'],[56,'Bone','box'],[57,'Ladder','box']];
 function backpackHTML(){
  const T=['','Wooden','Stone','Iron','Diamond'],gear=[];
  if(tools.pick)gear.push(ico('pickaxe',14)+T[tools.pick]);if(tools.axe)gear.push(ico('axe',14)+T[tools.axe]);if(tools.sword)gear.push(ico('sword',14)+T[tools.sword]);if(armorLvl())gear.push(ico('shield',14)+['','Leather','Gold','Iron','Diamond'][armorLvl()]);
- const items=BAG.filter(b=>inv[b[0]]>0).map(b=>'<span class="bagi" title="'+b[1]+'">'+ico(b[2],14)+b[1]+' <b>'+inv[b[0]]+'</b></span>');
+ const items=BAG.filter(b=>inv[b[0]]>0).map(b=>'<button type="button" class="bagi" data-equip="'+b[0]+'" title="Tap to equip '+b[1]+' to hotbar">'+ico(b[2],14)+b[1]+' <b>'+inv[b[0]]+'</b></button>');
  const all=gear.map(g=>'<span class="bagi">'+g+'</span>').concat(items);
- return '<div class="rec bag"><div><div class="rn">'+ico('layers',18)+'Backpack</div><div class="bagl">'+(all.join('')||'<small>Empty</small>')+'</div></div></div>';
+ return '<div class="rec bag"><div><div class="rn">'+ico('layers',18)+'Backpack <small style="display:inline;margin-left:6px;opacity:.7">(tap item to equip)</small></div><div class="bagl">'+(all.join('')||'<small>Empty</small>')+'</div></div></div>';
+}
+function equipToHotbar(id){
+ if(!id||!NAMES[id])return;
+ let idx=HB.indexOf(id);
+ if(idx<0){
+  HB[si]=id;idx=si;
+  const s=bar.children[si];
+  if(s&&s.firstChild)s.firstChild.style.backgroundImage='url('+icon(id)+')';
+ }
+ sel(idx);dirtySave=true;toast('Equipped '+NAMES[id],900);
 }
 function renderCraft(){
  recsEl.innerHTML='';
- if(surv())recsEl.insertAdjacentHTML('beforeend',backpackHTML());
+ if(surv()){
+  recsEl.insertAdjacentHTML('beforeend',backpackHTML());
+  recsEl.querySelectorAll('[data-equip]').forEach(el=>{
+   el.addEventListener('click',()=>{equipToHotbar(+el.dataset.equip)});
+  });
+ }
  if(!surv()){recsEl.innerHTML='<div class="rec">Creative mode has unlimited blocks. Switch to Survival in the menu to craft.</div>';return}
  for(const r of RECIPES){
   const d=document.createElement('div'),ok=canCraft(r);d.className='rec'+(ok?'':' no');
@@ -63,7 +78,7 @@ function renderCraft(){
   b.addEventListener('click',()=>{
    if(!canCraft(r))return;
    for(const[id,n]of Object.entries(r.cost))inv[id]-=n;
-   if(r.tier)tools[r.tier.k]=r.tier.l;else r.give();renderArmor();sfxCraft();toast('Crafted '+r.n,1200);renderSlots();renderInfo();renderCraft();
+   if(r.tier){tools[r.tier.k]=r.tier.l;if(typeof wear!=='undefined')wear[r.tier.k]=0}else r.give();renderArmor();sfxCraft();toast('Crafted '+r.n,1200);renderSlots();renderInfo();renderCraft();
   });
   d.appendChild(b);recsEl.appendChild(d);
  }

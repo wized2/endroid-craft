@@ -24,8 +24,8 @@ function refreshAim(){
  const cp=Math.cos(pitch),sp=Math.sin(pitch),sy=Math.sin(yaw),cy=Math.cos(yaw);
  dir.set(-sy*cp,sp,-cy*cp);
 }
-// what a block drops (Minecraft-like): glass/leaves/plants drop nothing, grass gives dirt, leaves 0.5% apple
-function dropOf(b){if(b===1)return 2;if(b===45)return 47;if(b===51||b===41)return b;if(b===5){const r=Math.random();return r<.06?51:r<.07?24:0}if(isPlant(b)||b===9||b===10)return 0;return b}
+// what a block drops (Minecraft-like): tall grass drops seeds, ladders drop themselves, grass gives dirt, leaves drop sapling/apple
+function dropOf(b){if(b===1)return 2;if(b===45)return 47;if(b===16)return Math.random()<.25?33:0;if(b===57||b===51||b===41)return b;if(b===5){const r=Math.random();return r<.06?51:r<.07?24:0}if(isPlant(b)||b===9||b===10)return 0;return b}
 // needs a pickaxe tier to drop anything: stone/brick/coal need wood (1), gold ore needs stone (2)
 const NEEDPICK={3:1,8:1,12:1,13:2,44:2,45:3},AXEB={4:1,7:1,17:1};
 const TIERSPD=[1,2,4,6,8],PICKN=['','wooden','stone','iron','diamond'];
@@ -59,7 +59,7 @@ function breakBlock(h){
  return true;
 }
 // ----- tool durability (wood 59, stone 131, iron 250, diamond 1561 uses, like Minecraft) -----
-const DUR=[0,59,131,250,1561],wear={pick:0,axe:0,sword:0};
+const DUR=[0,59,131,250,1561],wear=(saved&&saved.wear)?Object.assign({pick:0,axe:0,sword:0},saved.wear):{pick:0,axe:0,sword:0};
 function wearTool(bb){
  const k=NEEDPICK[bb]?'pick':AXEB[bb]?'axe':null;if(!k||!tools[k])return;
  if(++wear[k]>=DUR[tools[k]]){tools[k]=0;wear[k]=0;toast('Your '+(k==='pick'?'pickaxe':k)+' broke!',1800);if(typeof sfxHurt==='function')sfxHurt();renderSlots();renderInfo()}
@@ -72,7 +72,7 @@ function killMob(m){
   kills++;if(m.big)bruteKills++;
   giveDrop(25,m.big?rint(1,3):rint(0,2)); // rotten flesh
   if(Math.random()<.3){giveDrop(56,1);toast('Bone',700)}
-  if(Math.random()<(m.big?.1:.025)){inv[13]++;toast('Zombie dropped gold!')} // rare, like Minecraft's iron
+  if(surv()&&Math.random()<(m.big?.1:.025)){inv[13]++;toast('Zombie dropped gold!')} // rare, like Minecraft's iron
  }else if(m.type==='k'){giveDrop(52,rint(0,2));kills++;toast('Creeper dropped gunpowder',1100)}
  else if(m.type==='x'){giveDrop(56,rint(0,2));kills++;toast('Skeleton dropped bones',1100)}
  else if(m.type==='g'){giveDrop(46,rint(3,5));giveDrop(14,rint(0,2));toast('Iron Golem dropped iron',1300)}

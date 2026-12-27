@@ -17,15 +17,17 @@ let last=performance.now(),fc=0,ft=0,lastDay=Math.floor(clock/DAY);
 function frame(now){
  requestAnimationFrame(frame);
  const dt=Math.min((now-last)/1000,.05);last=now;
- if(running){update(dt);clock+=dt;const dn=Math.floor(clock/DAY);if(dn!==lastDay){lastDay=dn;if(surv())toast('Day '+(dn+1)+' — you survived the night!',2600)}}
+ if(running){
+  update(dt);clock+=dt;const dn=Math.floor(clock/DAY);if(dn!==lastDay){lastDay=dn;if(surv())toast('Day '+(dn+1)+' — you survived the night!',2600)}
+  if(typeof updateFeatures==='function')updateFeatures(dt);
+  updateSleep(dt);
+  updateHunger(dt);
+  if(typeof updateFarming==='function')updateFarming(dt);
+  if(typeof tickFurnaces==='function')tickFurnaces(dt);
+  updateObjectives(dt);
+ }
  updateChunks(touch?1:2);
-updateWeather(dt);
-if(typeof updateFeatures==='function')updateFeatures(dt);
-updateSleep(dt);
-updateHunger(dt);
-if(running&&typeof updateFarming==='function')updateFarming(dt);
-if(running&&typeof tickFurnaces==='function')tickFurnaces(dt);
-if(running)updateObjectives(dt);
+ updateWeather(dt);
  placeCamera(dt);if(typeof applyShake==='function')applyShake(dt);
  refreshAim();target=raycast(eye,dir,REACH_B+.6);
  if(running){

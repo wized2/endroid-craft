@@ -9,7 +9,14 @@ function setRunning(v,showMenu=true){
 addEventListener('keydown',e=>{
  if(e.target&&/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return; // typing in the script console
  initAudio();
- if(e.code==='Escape'&&craftOpen){closeCraft();return}
+ if(e.code==='Escape'){
+  if(craftOpen){closeCraft();return}
+  if($('#palette')?.classList.contains('open')){closePalette();return}
+  if($('#trade')?.style.display==='flex'){closeTrade();resumeFromModal();return}
+  if($('#furnace')?.style.display==='flex'){closeFurnace();resumeFromModal();return}
+  if($('#chest')?.style.display==='flex'){closeChest();resumeFromModal();return}
+ }
+ if(craftOpen||$('#palette')?.classList.contains('open'))return;
  if(e.code==='KeyF'&&!e.repeat&&started){startEat();return}
  if((e.code==='F5'||e.code==='KeyV')&&!e.repeat&&started){e.preventDefault();cycleView();return}
  if(e.code==='KeyE'&&!e.repeat&&started){if(craftOpen)closeCraft();else if(running)openCraft();return}
@@ -151,10 +158,15 @@ function togglePalette(){if($('#palette').classList.contains('open'))closePalett
 // Pause when app backgrounded (phones)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){setRunning(false);toast('Paused',900)}});
 
-makeTouchBtn($('#tradeClose'),()=>{closeTrade();if(started)setRunning(true)});
+function resumeFromModal(){
+ if(!started)return;
+ if(touch)setRunning(true);
+ else{setRunning(true);renderer.domElement.requestPointerLock()}
+}
+makeTouchBtn($('#tradeClose'),()=>{closeTrade();resumeFromModal()});
 
-makeTouchBtn($('#furnClose'),()=>{closeFurnace();if(started)setRunning(true)});
+makeTouchBtn($('#furnClose'),()=>{closeFurnace();resumeFromModal()});
 makeTouchBtn($('#furnFeed'),()=>furnFeed());
 makeTouchBtn($('#furnTake'),()=>furnTake());
-makeTouchBtn($('#chestClose'),()=>{closeChest();if(started)setRunning(true)});
+makeTouchBtn($('#chestClose'),()=>{closeChest();resumeFromModal()});
 makeTouchBtn($('#chestDep'),()=>chestDeposit());

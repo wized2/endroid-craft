@@ -199,6 +199,7 @@ function openTrade(m){
   });
   list.appendChild(row);
  }
+ if(!touch&&document.pointerLockElement)document.exitPointerLock();
  el.style.display='flex';
  if(running)setRunning(false,false);
 }

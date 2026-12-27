@@ -16,7 +16,7 @@ function pickFood(){
  if(!own.length)return 0;
  const safe=own.filter(i=>i!==25&&i!==28);
  if(inv[28]>0&&hp<=8)return 28; // golden apple when badly hurt
- const pool=safe.length?safe:own.filter(i=>i===25);
+ const pool=safe.length?safe:(own.filter(i=>i===25).length?own.filter(i=>i===25):own);
  if(!pool.length)return 0;
  pool.sort((a,b)=>FOODS[b][0]-FOODS[a][0]);
  return pool.find(i=>FOODS[i][0]<=miss+2)||pool[pool.length-1];

@@ -5,9 +5,10 @@
 #menu h1{font-size:clamp(32px,9vw,54px);margin:0 0 6px;letter-spacing:2px;text-shadow:3px 3px #000}
 #menu p{margin:4px 0;opacity:.85;font-size:14px;line-height:1.5}
 .desk{display:block}.touch .desk{display:none}.mob{display:none}.touch .mob{display:block}
-#craft,#death{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff}
-#craft .box{background:#2b2b2b;border:3px solid #111;box-shadow:inset 3px 3px #555,inset -3px -3px #1a1a1a;padding:14px;width:min(380px,92vw);max-height:84vh;overflow:auto}
-#craft h2{margin:0 0 8px;font-size:20px;text-align:center}
+#craft,#death,#furnace,#chest,#trade{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff}
+#craft .box,#furnace .box,#chest .box,#trade .box{background:#2b2b2b;border:3px solid #111;box-shadow:inset 3px 3px #555,inset -3px -3px #1a1a1a;padding:14px;width:min(380px,92vw);max-height:84vh;overflow:auto;text-align:center}
+#craft h2,#furnace h2,#chest h2,#trade h2{margin:0 0 8px;font-size:20px;text-align:center}
+#chestList,#tradeList{max-height:46vh;overflow-y:auto;margin:8px 0}
 .rec{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;margin:5px 0;background:#3b3b3b;border:2px solid #222;font-size:14px}
 .rec small{opacity:.75;display:block;font-size:11px}
 .rec.no{opacity:.45}
@@ -20,4 +21,4 @@
 #menu .mc.small{margin-top:4px}
 #seedrow{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:6px;flex-wrap:wrap}#seedIn{font:inherit;font-size:13px;padding:7px 9px;width:min(230px,60vw);background:#111;color:#fff;border:2px solid #444;user-select:text;-webkit-user-select:text}#seedCopy span{font-variant-numeric:tabular-nums}
 
-.rec.bag{display:block}.bagl{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;font-size:12px}.bagi{display:inline-flex;align-items:center;gap:3px;background:#2a2a2a;border:1px solid #222;padding:2px 6px}.bagi .ic{flex:none}
+.rec.bag{display:block}.bagl{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px;font-size:12px}.bagi{display:inline-flex;align-items:center;gap:3px;background:#2a2a2a;border:1px solid #222;padding:2px 6px;color:#eee;font:inherit;font-size:12px}.bagi .ic{flex:none}button.bagi{cursor:pointer;border-color:#444}button.bagi:hover,button.bagi:focus{border-color:#8f8;background:#3a4a3a;outline:none}

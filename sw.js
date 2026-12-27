@@ -1,4 +1,4 @@
-const CACHE_NAME = 'endroid-craft-v28';
+const CACHE_NAME = 'endroid-craft-v29';
 const ASSETS = [
   './',
   './index.html',
